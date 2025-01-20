@@ -17,7 +17,15 @@ public static class Calculator
     /// <exception cref="ArgumentOutOfRangeException">Throw if n less or equals zero.</exception>
     public static long CalculateSum(int n)
     {
-        throw new NotImplementedException();
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(n, 0);
+        long sum = 0;
+
+        for (int i = 0; i <= n; i++)
+        {
+            sum += i;
+        }
+
+        return sum;
     }
 
     /// <summary>
@@ -30,6 +38,20 @@ public static class Calculator
     /// <exception cref="ArgumentOutOfRangeException">Throw if n less or equals zero.</exception>
     public static Task<long> CalculateSumAsync(int n, CancellationToken token, IProgress<(int, long)>? progress = null)
     {
-        throw new NotImplementedException();
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(n, 0);
+        long sum = 0;
+
+        return Task.Run(
+            () =>
+        {
+            for (var i = 1; i <= n; i++)
+            {
+                token.ThrowIfCancellationRequested();
+                sum += i;
+                progress?.Report((i, sum));
+            }
+
+            return sum;
+        }, token);
     }
 }
