@@ -42,13 +42,20 @@ public static class Calculator
         long sum = 0;
 
         return Task.Run(
-            () =>
+            /* async */ () =>
         {
             for (var i = 1; i <= n; i++)
             {
-                token.ThrowIfCancellationRequested();
+                if (token.IsCancellationRequested)
+                {
+                    progress?.Report((i, sum));
+                    return sum;
+                }
+
                 sum += i;
                 progress?.Report((i, sum));
+
+                // await Task.Delay(1); umcommit to test cancelation during calucaltions
             }
 
             return sum;

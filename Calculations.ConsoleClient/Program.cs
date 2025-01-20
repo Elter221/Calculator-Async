@@ -38,13 +38,21 @@ namespace Calculations.ConsoleClient
                     {
                         Task<long> calculationTask = Calculator.CalculateSumAsync(number, cancelToken.Token, progress);
 
-                        Console.WriteLine("Calculating in progress...");
-                        var pressedKey = Console.ReadKey(true);
-                        if (pressedKey.Key == ConsoleKey.Escape)
+                        Console.WriteLine("Calculating in progress...(Press 'Escape' to stop the calculations)");
+
+                        var keyPressTask = Task.Run(() =>
                         {
-                            await cancelToken.CancelAsync();
-                            await calculationTask;
-                        }
+                            var pressedKey = Console.ReadKey(true);
+                            if (pressedKey.Key == ConsoleKey.Escape)
+                            {
+                                cancelToken.Cancel();
+                                Console.WriteLine("Calculation canceled.");
+                            }
+                        });
+
+                        long result = await calculationTask;
+
+                        Console.WriteLine($"Final Sum: {result}");
                     }
                     catch (OperationCanceledException)
                     {
