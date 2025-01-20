@@ -1,6 +1,5 @@
-﻿using System;
+﻿#pragma warning disable S1481
 using System.Globalization;
-using System.Threading.Tasks;
 
 namespace Calculations.ConsoleClient
 {
